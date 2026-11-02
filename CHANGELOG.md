@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-11-02
+
 ### Fixed
 
 - `SmartCard::transmit_request` returns an error when CryptoTokenKit completes the transmission with neither a response nor an error. Before this change, it returned an empty response as a success.
