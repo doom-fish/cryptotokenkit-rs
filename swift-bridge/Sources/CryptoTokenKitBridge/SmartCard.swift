@@ -222,7 +222,11 @@ public func ctk_smart_card_transmit_request_json(
         ctkWriteNSError(errorOut, fallback: "smart-card transmit failed", error: replyError)
         return ctkStatus(from: replyError)
     }
-    outReplyJSON.pointee = ctkCString(ctkJSONString([UInt8](replyData ?? Data())))
+    guard let replyData else {
+        ctkWriteError(errorOut, "CryptoTokenKit returned neither a result nor an error")
+        return CTK_FRAMEWORK_ERROR
+    }
+    outReplyJSON.pointee = ctkCString(ctkJSONString([UInt8](replyData)))
     return CTK_OK
 }
 
