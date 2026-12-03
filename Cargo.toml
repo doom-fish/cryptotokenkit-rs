@@ -9,7 +9,7 @@ description = "Safe Rust bindings for Apple's CryptoTokenKit framework — token
 authors = ["Per Johansson <per@doom.fish>"]
 keywords = ["cryptotokenkit", "smartcard", "piv", "fido2", "macos"]
 categories = ["api-bindings", "os::macos-apis", "authentication"]
-rust-version = "1.82"
+rust-version = "1.83"
 readme = "README.md"
 build = "build.rs"
 include = [
@@ -42,7 +42,7 @@ default = []
 async = ["doom-fish-utils/futures-stream"]
 
 [dependencies]
-doom-fish-utils = { path = "../doom-fish-utils", version = ">=0.4.1, <0.5" }
+doom-fish-utils = { path = "../doom-fish-utils", version = "0.5.0" }
 libc = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_bytes = "0.11"
