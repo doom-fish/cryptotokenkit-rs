@@ -6,7 +6,7 @@ Safe Rust bindings for Apple's [CryptoTokenKit](https://developer.apple.com/docu
 
 ```toml
 [dependencies]
-cryptotokenkit-rs = "0.4"
+cryptotokenkit-rs = "0.5"
 ```
 
 The library is imported as `cryptotokenkit`. The optional `async` feature adds executor-agnostic streams for `TKTokenWatcher` events.

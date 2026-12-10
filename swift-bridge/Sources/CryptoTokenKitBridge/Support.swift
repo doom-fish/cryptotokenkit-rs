@@ -143,7 +143,7 @@ func ctkSecKeyAlgorithm(from string: String) -> SecKeyAlgorithm {
     unsafeBitCast(string as CFString, to: SecKeyAlgorithm.self)
 }
 
-private var ctkMockTokenKeyAlgorithmStorageKey: UInt8 = 0
+private nonisolated(unsafe) var ctkMockTokenKeyAlgorithmStorageKey: UInt8 = 0
 
 private final class CTKMockTokenKeyAlgorithmStorage: NSObject {
     let baseAlgorithm: String

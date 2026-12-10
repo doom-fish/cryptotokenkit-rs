@@ -1356,6 +1356,8 @@ mod tests {
     use crate::token_session::{SmartCardTokenSession, TokenSession};
 
     unsafe extern "C" {
+        fn objc_autoreleasePoolPush() -> *mut c_void;
+        fn objc_autoreleasePoolPop(pool: *mut c_void);
         fn objc_retain(object: *mut c_void) -> *mut c_void;
         fn objc_release(object: *mut c_void);
     }
@@ -1395,6 +1397,7 @@ mod tests {
         let session = TokenSession::new(&token).expect("session");
         let calls = Arc::new(AtomicUsize::new(0));
         let dropped = Arc::new(AtomicBool::new(false));
+        let pool = unsafe { objc_autoreleasePoolPush() };
         let handle = session
             .set_delegate(CountingDelegate {
                 calls: Arc::clone(&calls),
@@ -1417,6 +1420,7 @@ mod tests {
         assert_eq!(calls.load(Ordering::SeqCst), 2);
 
         unsafe { objc_release(delegate_box) };
+        unsafe { objc_autoreleasePoolPop(pool) };
         assert!(dropped.load(Ordering::SeqCst));
         assert!(!session.has_delegate().expect("has_delegate"));
     }
